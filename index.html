@@ -202,8 +202,12 @@ function checkBridgeAlignment() {
         score += 100 * level;
         updateHUD();
         if (bridges.every(br => br.revealed)) {
-          level++;
-          setTimeout(initLevel, 400);
+  if (level < 4) {
+    level++;
+    setTimeout(initLevel, 400);
+  } else {
+    gameOver("Congratulations! All 4 Levels Completed!");
+  }
         }
       }
     }
