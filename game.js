@@ -3,7 +3,7 @@ const ctx = canvas.getContext('2d');
 const slider = document.getElementById('filterAngle');
 const angleVal = document.getElementById('angleVal');
 
-const COLS = 11, ROWS = 11, TILE = 40;
+const COLS = 13, ROWS = 11, TILE = 40;
 let level = 1, score = 0, running = false;
 let player = { x: 1, y: 5 };
 let trail = [];
@@ -79,9 +79,14 @@ function checkBridgeAlignment() {
         score += 100 * level;
         updateHUD();
         if (bridges.every(br => br.revealed)) {
-          level++;
-          setTimeout(initLevel, 400);
-        }
+  if (level < 4) {
+    level++;
+    setTimeout(initLevel, 400);
+  } else {
+    gameOver("Congratulations! All 4 Levels Completed!");
+  }
+}
+
       }
     }
   });
